@@ -1,48 +1,88 @@
 
-# Signal Stack — Project Documentation
+# Signal Stack — Technical Project Documentation
 
 ## 1. Project Overview
 
-Signal Stack is a company intelligence and executive briefing application. It helps users organize company information, research public websites, monitor selected intelligence sources and prepare structured reports.
+Signal Stack is a Company Intelligence and Executive Briefing Engine. It helps users organize company information, research public websites, monitor selected intelligence sources, collect evidence and generate structured executive reports.
+
+The application provides a centralized workflow for company setup, research, company interviews, intelligence source management, monitoring and reporting.
 
 ## 2. Project Objectives
 
-- Build a company intelligence workspace.
-- Collect information from approved public sources.
-- Organize sources into intelligence categories.
-- Record company-specific interview answers.
-- Track website changes over time.
-- Present collected evidence in a central feed.
-- Generate executive intelligence reports.
+- Create a company intelligence workspace.
+- Research publicly accessible company websites.
+- Organize intelligence sources into relevant categories.
+- Capture company-specific information through a structured interview.
+- Monitor approved sources for content changes.
+- Maintain evidence and monitoring history.
+- Generate executive intelligence briefs.
 
-## 3. Application Modules
+## 3. System Architecture and Technology
 
-### Company Setup
-Allows users to configure companies and their website information.
+| Component | Technology |
+|---|---|
+| Application interface | Streamlit |
+| Programming language | Python |
+| Database | SQLite |
+| Database operations | SQLAlchemy |
+| HTTP requests | Requests |
+| HTML parsing | BeautifulSoup |
+| Content extraction | Trafilatura |
+| PDF generation | ReportLab |
+| Change detection | SHA-256 hashing |
+| Version control | Git and GitHub |
+| Local task scheduling | macOS LaunchAgents |
 
-### Company Research
-Uses website crawling and text extraction to collect publicly accessible company website pages. The process respects robots.txt and does not bypass access restrictions.
+The application uses a modular Python structure. The Streamlit interface connects to the database and supporting modules for research, source monitoring and report generation.
 
-### Company Interview
-Presents a 10-question company interview. Answers are stored for later use. Keyword-based follow-up questions support additional clarification.
+## 4. Application Modules
 
-### Signal Stack
-Allows users to add, categorize, approve and manage intelligence sources.
+### 4.1 Company Setup
 
-Categories:
+Users can register companies and provide their website and industry information. Company records are stored in SQLite.
+
+### 4.2 Company Research
+
+The research module retrieves publicly accessible pages from a company's website. It uses HTTP requests, HTML parsing and text extraction to collect relevant information.
+
+The crawler checks robots.txt and respects published crawling restrictions. It does not bypass blocked pages or access controls.
+
+### 4.3 Company Interview
+
+The application provides a structured 10-question interview to capture company-specific information.
+
+Users can answer questions individually, review or edit answers, navigate between questions and skip confidential questions. Keyword-based follow-up questions provide additional clarification.
+
+### 4.4 Signal Stack
+
+Users can add, categorize, approve and manage intelligence sources.
+
+The four categories are:
 - Customers
 - Competitors
 - Market
 - Internal
 
-### Source Monitoring
-Checks approved sources, compares page content using SHA-256 hashes and records whether a check found new content, unchanged content or a failure.
+Users provide inclusion reasons when organizing sources. Source selection and approval are user-controlled rather than based on an automated ranking model.
 
-### Signal Feed
-Displays collected evidence, source information and monitoring history.
+### 4.5 Source Monitoring
 
-### Intelligence Reports
-Generates a Monday Morning Intelligence Brief containing:
+The monitoring module checks approved sources and extracts page content. SHA-256 hashes are used to identify content changes.
+
+Monitoring outcomes are recorded as:
+- New Record
+- Unchanged
+- Failed
+
+New content is stored as evidence, with duplicate detection based on source and content hash. Monitoring history records the outcome and check time.
+
+### 4.6 Signal Feed
+
+The Signal Feed provides a central view of collected evidence, including source information, category, page URL, extracted content and collection timestamps.
+
+### 4.7 Intelligence Reports
+
+The Reports module generates a structured Monday Morning Intelligence Brief containing:
 
 - Collected public-source evidence
 - Potential business opportunities
@@ -52,72 +92,94 @@ Generates a Monday Morning Intelligence Brief containing:
 - Intelligence gaps
 - Recommended actions
 
-Potential opportunities and risks are identified using keyword-based rules and require human verification.
+Opportunity and risk identification uses keyword-based rules. These results are preliminary interpretations and require human verification. Public-source evidence is not automatically treated as a verified fact about the selected company.
 
-### PDF Export
-Exports the generated intelligence brief as a PDF report.
+### 4.8 PDF Export
 
-## 4. Technology Architecture
-
-- Frontend: Streamlit
-- Programming language: Python
-- Database: SQLite
-- Database interaction: SQLAlchemy
-- HTTP requests: Requests
-- HTML parsing: BeautifulSoup
-- Text extraction: Trafilatura
-- PDF generation: ReportLab
+Users can export generated intelligence briefs as PDF reports for sharing and documentation.
 
 ## 5. Data Workflow
 
-1. Configure a company.
-2. Research its public website.
-3. Save company interview answers.
-4. Add intelligence sources.
+1. Register a company and its website.
+2. Research publicly accessible company pages.
+3. Complete the company interview.
+4. Add relevant intelligence sources.
 5. Assign categories and inclusion reasons.
-6. Approve sources.
-7. Run source monitoring.
-8. Store evidence and monitoring history.
-9. Review the Signal Feed.
-10. Generate and export the executive brief.
+6. Approve sources for monitoring.
+7. Run monitoring checks.
+8. Store new evidence and monitoring history.
+9. Review collected information in the Signal Feed.
+10. Generate and export the executive intelligence brief.
 
-## 6. Database
+## 6. Database Design
 
-The application uses SQLite for local data storage. Database records include company information, research pages, interview answers, intelligence sources, collected signals and monitoring checks.
+SQLite provides local persistent storage. SQLAlchemy is used for database operations.
 
-The local database is excluded from Git using .gitignore.
+The database maintains records for:
+- Companies
+- Research pages
+- Interview questions and answers
+- Intelligence sources
+- Collected signals
+- Monitoring checks
 
-## 7. Responsible Monitoring
+The database file is excluded from the public Git repository through `.gitignore`. Users create their own database when setting up the application locally.
 
-The application checks robots.txt before accessing websites. It does not bypass blocked pages or access restrictions. Failed checks are recorded rather than treated as successful evidence.
+## 7. Monitoring and Scheduling
+
+Manual monitoring can be started from the application.
+
+Two local automatic schedules have also been configured using macOS LaunchAgents:
+
+- Weekly monitoring: Monday at 9:00 AM.
+- Monthly source-health audit: First day of the month at 9:30 AM.
+
+The monitoring script checks approved sources, records outcomes and avoids storing duplicate evidence based on content hashes. The monthly audit generates a CSV summary of source-check health.
+
+These schedules require the Mac to be awake and the user to be logged in. The LaunchAgents have been loaded, but their first automatic scheduled executions have not yet been verified.
 
 ## 8. Current Development Status
 
 At the latest development check:
 
 - Configured companies: 3
-- Approved MeetUniversity sources: 44
-- Company interview records: 10
+- Approved MeetUniversity sources: 46
 - Collected evidence records: 31
-- Assignment evidence target: 30
+- Evidence target: 30 records
+- Company interview: 10 questions completed for MeetUniversity
+- Weekly monitoring schedule: Configured
+- Monthly source-health audit: Configured
 
-The evidence target is not yet complete.
+The evidence target has been achieved. Source accessibility varies, and some monitoring checks fail because external websites restrict or do not respond to automated requests.
 
-Manual monitoring is available in the app. Automatic weekly monitoring is configured through a macOS LaunchAgent, which requires the Mac to be awake and the user logged in. A monthly source-health audit is implemented and configured through a macOS LaunchAgent to run on the first day of each month at 9:30 AM.
+## 9. Responsible Data Collection and Reliability
 
-## 9. Known Limitations
+- The crawler checks robots.txt before accessing websites.
+- Blocked pages and access restrictions are not bypassed.
+- Failed monitoring attempts are recorded separately from successful checks.
+- Content hashes help identify changes and prevent duplicate evidence.
+- Source URLs and timestamps support evidence traceability.
+- Keyword-based analysis is treated as preliminary and requires human review.
 
+## 10. Known Limitations and Future Improvements
+
+Current limitations include:
 - Some websites block automated requests or return errors.
-- Evidence collection depends on website accessibility and content changes.
-- Keyword-based opportunity and risk detection can produce false positives.
-- External market evidence is not necessarily a verified fact about the selected company.
-- Automatic scheduled monitoring is not implemented.
-- The local SQLite database is not included in the public repository.
+- Evidence collection depends on external website availability and content changes.
+- Keyword-based opportunity and risk detection may produce false positives.
+- Source selection and approval require user involvement.
+- Analysis does not currently use a paid large language model API.
+- Automatic scheduling is currently configured for macOS rather than cross-platform deployment.
+- The application runs locally and has not been publicly deployed.
+- Multi-user authentication and production hosting require further development.
 
-## 10. Future Improvements
+Future improvements include:
+- Cross-platform scheduled monitoring.
+- More advanced source relevance and reliability scoring.
+- Improved evidence classification and verification.
+- AI-assisted analysis with source citations.
+- Production deployment and multi-user support.
 
-- Add a cross-platform scheduler; current automatic scheduling uses macOS LaunchAgents.
-- Improve relevance filtering and evidence classification.
-- Improve evidence verification and duplicate handling.
-- Introduce AI-assisted analysis with clear source citations.
-- Improve deployment and multi-user support.
+## 11. Conclusion
+
+Signal Stack demonstrates an end-to-end company intelligence workflow combining public website research, structured company interviews, source management, change monitoring, evidence collection and executive reporting. It uses open-source technologies and local scheduling to provide a low-cost working prototype.
