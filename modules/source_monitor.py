@@ -31,14 +31,14 @@ def check_source(url):
             if response.status_code == 200:
                 robot.parse(response.text.splitlines())
 
-            elif 400 <= response.status_code < 500:
+            elif response.status_code in (404, 410):
                 # No robots.txt file is published.
                 robot.parse([])
 
             else:
                 return {
                     "success": False,
-                    "error": "Could not verify robots.txt"
+                    "error": f"Could not verify robots.txt (HTTP {response.status_code})"
                 }
 
         except requests.RequestException:
