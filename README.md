@@ -81,7 +81,7 @@ The application checks robots.txt before crawling or monitoring websites. It doe
 - Collected evidence records: 31
 - Assignment evidence target: 30
 
-The project has collected 31 evidence records, exceeding the target of 30. Manual monitoring is available in the app, and automatic weekly monitoring is configured through a macOS LaunchAgent. The Mac must be awake and the user logged in for scheduled runs. Monthly source-health auditing is not yet implemented.
+The project has collected 31 evidence records, exceeding the target of 30. Manual monitoring is available in the app, and automatic weekly monitoring is configured through a macOS LaunchAgent. The Mac must be awake and the user logged in for scheduled runs. A monthly source-health audit is implemented and configured through a macOS LaunchAgent to run on the first day of each month at 9:30 AM.
 
 ## GitHub Repository
 

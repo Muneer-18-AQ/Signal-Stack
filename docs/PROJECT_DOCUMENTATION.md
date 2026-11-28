@@ -103,7 +103,7 @@ At the latest development check:
 
 The evidence target is not yet complete.
 
-Manual monitoring is available in the app. Automatic weekly monitoring is configured through a macOS LaunchAgent, which requires the Mac to be awake and the user logged in. Monthly source-health auditing remains a future improvement.
+Manual monitoring is available in the app. Automatic weekly monitoring is configured through a macOS LaunchAgent, which requires the Mac to be awake and the user logged in. A monthly source-health audit is implemented and configured through a macOS LaunchAgent to run on the first day of each month at 9:30 AM.
 
 ## 9. Known Limitations
 
@@ -116,7 +116,7 @@ Manual monitoring is available in the app. Automatic weekly monitoring is config
 
 ## 10. Future Improvements
 
-- Add a cross-platform scheduler and monthly source-health audit.
+- Add a cross-platform scheduler; current automatic scheduling uses macOS LaunchAgents.
 - Improve relevance filtering and evidence classification.
 - Improve evidence verification and duplicate handling.
 - Introduce AI-assisted analysis with clear source citations.
