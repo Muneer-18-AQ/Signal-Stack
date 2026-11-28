@@ -98,7 +98,7 @@ At the latest development check:
 - Configured companies: 3
 - Approved MeetUniversity sources: 44
 - Company interview records: 10
-- Collected evidence records: 28
+- Collected evidence records: 31
 - Assignment evidence target: 30
 
 The evidence target is not yet complete.

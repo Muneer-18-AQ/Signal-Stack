@@ -78,7 +78,7 @@ The application checks robots.txt before crawling or monitoring websites. It doe
 - Configured companies: 3
 - Approved MeetUniversity sources: 44
 - Interview records: 10
-- Collected evidence records: 28
+- Collected evidence records: 31
 - Assignment evidence target: 30
 
 The evidence target is not yet complete. Monitoring is manually triggered. Automatic weekly scheduling and monthly source-health audits are future improvements.
